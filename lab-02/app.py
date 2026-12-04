@@ -38,7 +38,7 @@ def caesar_decrypt():
     return f"text: {text}<br/>key: {key}<br/>decrypted text: {decrypted_text}"
 
 
-# router routes for vigenere cipher (2.6)
+# router routes for vigenere cipher
 @app.route("/vigenere")
 def vigenere():
     return render_template('vigenere.html')
@@ -62,7 +62,7 @@ def vigenere_decrypt():
     return f"text: {text}<br/>key: {key}<br/>decrypted text: {decrypted_text}"
 
 
-# router routes for railfence cipher (2.6)
+# router routes for railfence cipher
 @app.route("/railfence")
 def railfence():
     return render_template('railfence.html')
@@ -86,7 +86,7 @@ def railfence_decrypt():
     return f"text: {text}<br/>key: {key}<br/>decrypted text: {decrypted_text}"
 
 
-# router routes for playfair cipher (2.6)
+# router routes for playfair cipher
 @app.route("/playfair")
 def playfair():
     return render_template('playfair.html')
@@ -112,7 +112,7 @@ def playfair_decrypt():
     return f"text: {text}<br/>key: {key}<br/>decrypted text: {decrypted_text}"
 
 
-# router routes for transposition cipher (2.6)
+# router routes for transposition cipher
 @app.route("/transposition")
 def transposition():
     return render_template('transposition.html')

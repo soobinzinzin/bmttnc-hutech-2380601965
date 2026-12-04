@@ -5,7 +5,6 @@ class PlayFairCipher:
     def create_playfair_matrix(self, key):
         alphabet = "ABCDEFGHIKLMNOPQRSTUVWXYZ"
         key = key.upper().replace("J", "I")
-        # Preserve character order while deduplicating valid letters
         matrix = list(dict.fromkeys(ch for ch in key if ch in alphabet))
         remaining_letters = [letter for letter in alphabet if letter not in matrix]
 
