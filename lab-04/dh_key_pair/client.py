@@ -1,0 +1,24 @@
+from cryptography.hazmat.primitives import serialization
+
+
+def generate_client_key_pair(parameters):
+    private_key = parameters.generate_private_key()
+    return private_key, private_key.public_key()
+
+
+def derive_shared_secret(private_key, server_public_key):
+    return private_key.exchange(server_public_key)
+
+
+def main():
+    with open("server_public_key.pem", "rb") as f:
+        server_public_key = serialization.load_pem_public_key(f.read())
+
+    parameters = server_public_key.parameters()
+    private_key, _public_key = generate_client_key_pair(parameters)
+    shared_secret = derive_shared_secret(private_key, server_public_key)
+    print("Shared Secret:", shared_secret.hex())
+
+
+if __name__ == "__main__":
+    main()
